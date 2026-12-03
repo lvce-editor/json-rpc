@@ -4,7 +4,6 @@ import { JsonRpcError } from '../JsonRpcError/JsonRpcError.ts'
 import { normalizeParams } from './NormalizeParams.ts'
 
 export const handleJsonRpcMessage = async (...args: any[]): Promise<void> => {
-  const options = normalizeParams(args)
   const {
     execute,
     ipc,
@@ -13,7 +12,7 @@ export const handleJsonRpcMessage = async (...args: any[]): Promise<void> => {
     preparePrettyError,
     requiresSocket,
     resolve,
-  } = options
+  } = normalizeParams(args)
 
   if (message === 'ready') {
     return
