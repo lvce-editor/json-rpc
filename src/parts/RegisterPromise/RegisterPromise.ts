@@ -2,7 +2,6 @@ import type { RegisteredPromise } from '../RegisteredPromise/RegisteredPromise.t
 import * as CallbackState from '../CallbackState/CallbackState.ts'
 import * as Id from '../Id/Id.ts'
 
-
 export const registerPromise = <T = unknown>(): RegisteredPromise<T> => {
   const id = Id.create()
   const { promise, resolve } = Promise.withResolvers<T>()

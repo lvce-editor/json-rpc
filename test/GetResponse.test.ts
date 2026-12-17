@@ -16,16 +16,7 @@ test('getResponse - success', async () => {
   const requiresSocket = (): boolean => {
     return false
   }
-  expect(
-    await GetResponse.getResponse(
-      message,
-      ipc,
-      execute,
-      preparePrettyError,
-      logError,
-      requiresSocket,
-    ),
-  ).toEqual({
+  expect(await GetResponse.getResponse(message, ipc, execute, preparePrettyError, logError, requiresSocket)).toEqual({
     id: 1,
     jsonrpc: '2.0',
     result: 0,
@@ -47,16 +38,7 @@ test('getResponse - success - requires ipc', async () => {
   const requiresSocket = (): boolean => {
     return true
   }
-  expect(
-    await GetResponse.getResponse(
-      message,
-      ipc,
-      execute,
-      preparePrettyError,
-      logError,
-      requiresSocket,
-    ),
-  ).toEqual({
+  expect(await GetResponse.getResponse(message, ipc, execute, preparePrettyError, logError, requiresSocket)).toEqual({
     id: 1,
     jsonrpc: '2.0',
     result: 0,
@@ -80,16 +62,7 @@ test('getResponse - error', async () => {
   const requiresSocket = (): boolean => {
     return false
   }
-  expect(
-    await GetResponse.getResponse(
-      message,
-      ipc,
-      execute,
-      preparePrettyError,
-      logError,
-      requiresSocket,
-    ),
-  ).toEqual({
+  expect(await GetResponse.getResponse(message, ipc, execute, preparePrettyError, logError, requiresSocket)).toEqual({
     error: {
       code: -32_001,
       data: {
@@ -125,16 +98,7 @@ test('getResponse - error - simple jsonrpc response', async () => {
   const requiresSocket = (): boolean => {
     return false
   }
-  expect(
-    await GetResponse.getResponse(
-      message,
-      ipc,
-      execute,
-      preparePrettyError,
-      logError,
-      requiresSocket,
-    ),
-  ).toEqual({
+  expect(await GetResponse.getResponse(message, ipc, execute, preparePrettyError, logError, requiresSocket)).toEqual({
     error: {
       code: -32_001,
       data: {

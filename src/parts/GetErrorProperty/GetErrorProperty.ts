@@ -9,10 +9,7 @@ const isAlreadyStack = (line: string): boolean => {
 const getStack = (prettyError: any): string => {
   const stackString = prettyError.stack || ''
   const newLineIndex = stackString.indexOf('\n')
-  if (
-    newLineIndex !== -1 &&
-    !isAlreadyStack(stackString.slice(0, newLineIndex))
-  ) {
+  if (newLineIndex !== -1 && !isAlreadyStack(stackString.slice(0, newLineIndex))) {
     return stackString.slice(newLineIndex + 1)
   }
   return stackString

@@ -19,11 +19,6 @@ export const getResponse = async (
     if (ipc.canUseSimpleErrorResponse) {
       return GetErrorResponseSimple.getErrorResponseSimple(message.id, error)
     }
-    return GetErrorResponse.getErrorResponse(
-      message.id,
-      error,
-      preparePrettyError,
-      logError,
-    )
+    return GetErrorResponse.getErrorResponse(message.id, error, preparePrettyError, logError)
   }
 }

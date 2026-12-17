@@ -7,9 +7,7 @@ test('unwrapJsonRpcResult - error', () => {
       message: 'x is not a function',
     },
   }
-  expect(() => UnwrapJsonRpcResult.unwrapJsonRpcResult(response)).toThrow(
-    new Error('x is not a function'),
-  )
+  expect(() => UnwrapJsonRpcResult.unwrapJsonRpcResult(response)).toThrow(new Error('x is not a function'))
 })
 
 test('unwrapJsonRpcResult - result', () => {
@@ -21,7 +19,5 @@ test('unwrapJsonRpcResult - result', () => {
 
 test('unwrapJsonRpcResult - unexpected response', () => {
   const response = {}
-  expect(() => UnwrapJsonRpcResult.unwrapJsonRpcResult(response)).toThrow(
-    new Error('unexpected response message'),
-  )
+  expect(() => UnwrapJsonRpcResult.unwrapJsonRpcResult(response)).toThrow(new Error('unexpected response message'))
 })

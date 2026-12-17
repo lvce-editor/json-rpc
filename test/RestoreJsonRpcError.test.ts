@@ -73,9 +73,7 @@ test('restoreJsonRpcError - TypeError object', () => {
     type: 'TypeError',
   })
   expect(error).toBeInstanceOf(TypeError)
-  expect(error.message).toBe(
-    "Cannot set properties of undefined (setting 'id')",
-  )
+  expect(error.message).toBe("Cannot set properties of undefined (setting 'id')")
 })
 
 test('restoreJsonRpcError - SyntaxError', () => {
@@ -153,16 +151,13 @@ test('restoreJsonRpcError - DOMException - SecurityError', () => {
 
 test('restoreJsonRpcError - with stack', () => {
   const error = RestoreJsonRpcError.restoreJsonRpcError({
-    message:
-      'Test failed: sample.tab-completion-provider: expected selector .Viewlet.Editor to have text "test3" but was "test"',
+    message: 'Test failed: sample.tab-completion-provider: expected selector .Viewlet.Editor to have text "test3" but was "test"',
     stack: `Error: expected selector .Viewlet.Editor to have text "test3" but was "test"
     at Object.checkSingleElementCondition [as TestFrameWork.checkSingleElementCondition] (http://localhost/packages/renderer-process/src/parts/TestFrameWork/TestFrameWork.js:122:9)
     at async Worker.handleMessageFromRendererWorker (http://localhost/packages/renderer-process/src/parts/RendererWorker/RendererWorker.js:46:24)`,
   })
   expect(error).toBeInstanceOf(Error)
-  expect(error.message).toBe(
-    'Test failed: sample.tab-completion-provider: expected selector .Viewlet.Editor to have text "test3" but was "test"',
-  )
+  expect(error.message).toBe('Test failed: sample.tab-completion-provider: expected selector .Viewlet.Editor to have text "test3" but was "test"')
   expect(error.stack).toMatch(
     `Error: expected selector .Viewlet.Editor to have text "test3" but was "test"
     at Object.checkSingleElementCondition [as TestFrameWork.checkSingleElementCondition] (http://localhost/packages/renderer-process/src/parts/TestFrameWork/TestFrameWork.js:122:9)
@@ -189,16 +184,13 @@ test('restoreJsonRpcError - with stack - but restored error has no stack', () =>
     },
   )
   const error = RestoreJsonRpcError.restoreJsonRpcError({
-    message:
-      'Test failed: sample.tab-completion-provider: expected selector .Viewlet.Editor to have text "test3" but was "test"',
+    message: 'Test failed: sample.tab-completion-provider: expected selector .Viewlet.Editor to have text "test3" but was "test"',
     stack: `Error: expected selector .Viewlet.Editor to have text "test3" but was "test"
     at Object.checkSingleElementCondition [as TestFrameWork.checkSingleElementCondition] (http://localhost/packages/renderer-process/src/parts/TestFrameWork/TestFrameWork.js:122:9)
     at async Worker.handleMessageFromRendererWorker (http://localhost/packages/renderer-process/src/parts/RendererWorker/RendererWorker.js:46:24)`,
   })
   expect(error).toBeInstanceOf(Error)
-  expect(error.message).toBe(
-    'Test failed: sample.tab-completion-provider: expected selector .Viewlet.Editor to have text "test3" but was "test"',
-  )
+  expect(error.message).toBe('Test failed: sample.tab-completion-provider: expected selector .Viewlet.Editor to have text "test3" but was "test"')
   expect(error.stack).toMatch(
     `Error: expected selector .Viewlet.Editor to have text "test3" but was "test"
     at Object.checkSingleElementCondition [as TestFrameWork.checkSingleElementCondition] (http://localhost/packages/renderer-process/src/parts/TestFrameWork/TestFrameWork.js:122:9)
@@ -242,8 +234,7 @@ test('restoreJsonRpcError - with stack in data property', () => {
 
 test('restoreJsonRpcError - ExecError', () => {
   const error = RestoreJsonRpcError.restoreJsonRpcError({
-    message:
-      'Failed to execute test-source-control: process exited with code 128',
+    message: 'Failed to execute test-source-control: process exited with code 128',
     name: 'ExecError',
     stack: `ExecError: Failed to execute test-source-control: process exited with code 128
     at Api.api.exec (test://packages/extension-host-worker/src/parts/ExtensionHostMockExec/ExtensionHostMockExec.js:13:15)
@@ -254,9 +245,7 @@ test('restoreJsonRpcError - ExecError', () => {
     type: 'ExecError',
   })
   expect(error).toBeInstanceOf(Error)
-  expect(error.message).toBe(
-    'Failed to execute test-source-control: process exited with code 128',
-  )
+  expect(error.message).toBe('Failed to execute test-source-control: process exited with code 128')
   expect(error.stack).toMatch(
     `ExecError: Failed to execute test-source-control: process exited with code 128
     at Api.api.exec (test://packages/extension-host-worker/src/parts/ExtensionHostMockExec/ExtensionHostMockExec.js:13:15)
@@ -270,8 +259,7 @@ test('restoreJsonRpcError - ExecError', () => {
 
 test('restoreJsonRpcError - VError', () => {
   const error = RestoreJsonRpcError.restoreJsonRpcError({
-    message:
-      'Failed to execute tab completion provider: VError: invalid tab completion result: tabCompletion must be of type object but is 42',
+    message: 'Failed to execute tab completion provider: VError: invalid tab completion result: tabCompletion must be of type object but is 42',
     name: 'VError',
     stack: `VError: invalid tab completion result: tabCompletion must be of type object but is 42
     at executeTabCompletionProvider (test://packages/extension-host-worker/src/parts/Registry/Registry.js:77:17)
@@ -323,12 +311,8 @@ test('restoreJsonRpcError - error without stack', () => {
     message: "FileNotFoundError: File not found '0.8510013488176322'",
   })
   expect(error).toBeInstanceOf(Error)
-  expect(error.message).toBe(
-    "FileNotFoundError: File not found '0.8510013488176322'",
-  )
-  expect(error.stack).toMatch(
-    "FileNotFoundError: File not found '0.8510013488176322'",
-  )
+  expect(error.message).toBe("FileNotFoundError: File not found '0.8510013488176322'")
+  expect(error.stack).toMatch("FileNotFoundError: File not found '0.8510013488176322'")
   expect(error.name).toBe('Error')
 })
 
@@ -341,11 +325,8 @@ test('restoreJsonRpcError - error with code', () => {
     message: "FileNotFoundError: File not found '/test/settings.json'",
   })
   expect(error).toBeInstanceOf(Error)
-  expect(error.message).toBe(
-    "FileNotFoundError: File not found '/test/settings.json'",
-  )
-  expect(error.stack)
-    .toMatch(`Error: FileNotFoundError: File not found '/test/settings.json'
+  expect(error.message).toBe("FileNotFoundError: File not found '/test/settings.json'")
+  expect(error.stack).toMatch(`Error: FileNotFoundError: File not found '/test/settings.json'
     at Module.constructError`)
   // @ts-ignore
   expect(error.code).toBe(ErrorCodes.ENOENT)
@@ -386,9 +367,7 @@ test('restoreJsonRpcError - object without message', () => {
       url: 'https://example.com/config.json',
     },
   })
-  expect(error.message).toBe(
-    'JsonRpc Error: {"status":404,"url":"https://example.com/config.json"}',
-  )
+  expect(error.message).toBe('JsonRpc Error: {"status":404,"url":"https://example.com/config.json"}')
 })
 
 test('restoreJsonRpcError - nested data message', () => {
@@ -429,9 +408,7 @@ test('restoreJsonRpcError - AssertionError', () => {
   expect(error).toBeInstanceOf(Error)
   expect(error.message).toBe('expected value to be of type string')
   expect(error.stack).toContain('expected value to be of type string')
-  expect(error.stack).toContain(
-    '    at Object.getColorThemeJson [as ExtensionHost.getColorThemeJson]',
-  )
+  expect(error.stack).toContain('    at Object.getColorThemeJson [as ExtensionHost.getColorThemeJson]')
   expect(error.stack).toContain('    at Object.<anonymous> ')
 })
 
@@ -444,8 +421,7 @@ test('restoreJsonRpcError - ReferenceError with codeFrame', () => {
   5 |   return {
   6 |     line: position.rowIndex + 1,
   7 |     offset: position.columnIndex + 1,`,
-    message:
-      'Failed to execute completion provider: ReferenceError: vscode is not defined',
+    message: 'Failed to execute completion provider: ReferenceError: vscode is not defined',
     stack: `    at getTsPosition (/test/language-features-typescript/packages/node/src/parts/Position/Position.js:4:20)
     at getCompletion (/test/language-features-typescript/packages/node/src/parts/Completion/Completion.js:61:31)
     at execute (/test/language-features-typescript/packages/node/src/parts/Command/Command.js:7:10)
@@ -468,9 +444,7 @@ test('restoreJsonRpcError - ReferenceError with codeFrame', () => {
     type: ErrorType.ReferenceError,
   })
   expect(error).toBeInstanceOf(ReferenceError)
-  expect(error.message).toBe(
-    'Failed to execute completion provider: ReferenceError: vscode is not defined',
-  )
+  expect(error.message).toBe('Failed to execute completion provider: ReferenceError: vscode is not defined')
   // @ts-ignore
   expect(error.codeFrame).toBe(`  2 |
   3 | export const getTsPosition = (textDocument, offset) => {
@@ -479,8 +453,7 @@ test('restoreJsonRpcError - ReferenceError with codeFrame', () => {
   5 |   return {
   6 |     line: position.rowIndex + 1,
   7 |     offset: position.columnIndex + 1,`)
-  expect(error.stack)
-    .toMatch(`    at getTsPosition (/test/language-features-typescript/packages/node/src/parts/Position/Position.js:4:20)
+  expect(error.stack).toMatch(`    at getTsPosition (/test/language-features-typescript/packages/node/src/parts/Position/Position.js:4:20)
     at getCompletion (/test/language-features-typescript/packages/node/src/parts/Completion/Completion.js:61:31)
     at execute (/test/language-features-typescript/packages/node/src/parts/Command/Command.js:7:10)
     at getResponse (/test/lvce-editor/packages/extension-host-helper-process/src/parts/GetResponse/GetResponse.js:6:26)
@@ -517,13 +490,10 @@ test('restoreJsonRpcError - command not found error', () => {
     type: 'Error',
   })
   expect(error).toBeInstanceOf(Error)
-  expect(error.message).toBe(
-    'command HandleNodeMessagePort.handleNodeMessagePort not found',
-  )
+  expect(error.message).toBe('command HandleNodeMessagePort.handleNodeMessagePort not found')
   // @ts-ignore
   expect(error.codeFrame).toBeUndefined()
-  expect(error.stack)
-    .toMatch(`command HandleNodeMessagePort.handleNodeMessagePort not found
+  expect(error.stack).toMatch(`command HandleNodeMessagePort.handleNodeMessagePort not found
     at executeCommandAsync (file:///test/packages/shared-process/src/parts/Command/Command.js:66:11)
     at async Module.getResponse (file:///test/packages/shared-process/src/parts/GetResponse/GetResponse.js:10:9)
     at async handleJsonRpcMessage (file:///test/packages/shared-process/src/parts/HandleIpc/HandleIpc.js:12:24)
@@ -564,11 +534,8 @@ test('restoreJsonRpcError - TextSearchError', () => {
     },
     message: 'ripgrep path not found: Error: spawn /test/bin/rg ENOENT',
   })
-  expect(error.message).toBe(
-    'ripgrep path not found: Error: spawn /test/bin/rg ENOENT',
-  )
-  expect(error.stack)
-    .toMatch(`TextSearchError: ripgrep path not found: Error: spawn /test/bin/rg ENOENT
+  expect(error.message).toBe('ripgrep path not found: Error: spawn /test/bin/rg ENOENT')
+  expect(error.stack).toMatch(`TextSearchError: ripgrep path not found: Error: spawn /test/bin/rg ENOENT
     at TextSearch.search (/test/packages/shared-process/src/parts/TextSearch/TextSearch.js:124:11)`)
   expect(error.name).toBe('TextSearchError')
 })
@@ -581,11 +548,8 @@ test('restoreJsonRpcError - bulk replacement error', () => {
     },
     message: "VError: Bulk replacement failed: File not found: './test.txt'",
   })
-  expect(error.message).toBe(
-    "VError: Bulk replacement failed: File not found: './test.txt'",
-  )
-  expect(error.stack)
-    .toMatch(`Error: VError: Bulk replacement failed: File not found: './test.txt'
+  expect(error.message).toBe("VError: Bulk replacement failed: File not found: './test.txt'")
+  expect(error.stack).toMatch(`Error: VError: Bulk replacement failed: File not found: './test.txt'
     at Module.constructError `)
   expect(error.name).toBe('Error')
 })
@@ -616,9 +580,7 @@ test('normal error', () => {
     at invokeAndTransfer (/test/packages/main-process/src/parts/JsonRpc/JsonRpc.js:39:38)
     at async connectToIpcNodeWorker (/test/packages/main-process/src/parts/ConnectIpc/ConnectIpc.js:20:3)`)
   const lines = restoredError.stack.split('\n')
-  expect(lines[6]).toMatch(
-    /at Object.<anonymous> (.*RestoreJsonRpcError.test.ts.*)/,
-  )
+  expect(lines[6]).toMatch(/at Object.<anonymous> (.*RestoreJsonRpcError.test.ts.*)/)
 })
 
 test('preserves a custom error name across repeated JSON RPC round trips', () => {
@@ -627,9 +589,7 @@ test('preserves a custom error name across repeated JSON RPC round trips', () =>
   for (let boundary = 0; boundary < 3; boundary++) {
     // JSON wire encoding must preserve the name after each boundary.
     // eslint-disable-next-line unicorn/prefer-structured-clone
-    const payload = JSON.parse(
-      JSON.stringify(GetErrorProperty.getErrorProperty(error, error)),
-    )
+    const payload = JSON.parse(JSON.stringify(GetErrorProperty.getErrorProperty(error, error)))
     expect(payload.data).toMatchObject({
       name: 'BinaryFileError',
       type: 'Error',

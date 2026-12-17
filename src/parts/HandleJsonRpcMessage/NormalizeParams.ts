@@ -23,8 +23,7 @@ export const normalizeParams = (args: any[]): any => {
       ipc: options.ipc,
       logError: options.logError || defaultLogError,
       message: options.message,
-      preparePrettyError:
-        options.preparePrettyError || defaultPreparePrettyError,
+      preparePrettyError: options.preparePrettyError || defaultPreparePrettyError,
       requiresSocket: options.requiresSocket || defaultRequiresSocket,
       resolve: options.resolve || defaultResolve,
     }
