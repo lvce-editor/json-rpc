@@ -1,9 +1,6 @@
 import * as Character from '../Character/Character.ts'
 
-export const getNewLineIndex = (
-  string: string,
-  startIndex?: number,
-): number => {
+export const getNewLineIndex = (string: string, startIndex?: number): number => {
   if (startIndex === undefined) {
     return string.indexOf(Character.NewLine)
   }

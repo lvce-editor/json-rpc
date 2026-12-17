@@ -25,17 +25,13 @@ test('type - Error', () => {
 test('type - SyntaxError', () => {
   const message = 'unexpected token'
   const type = 'SyntaxError'
-  expect(GetErrorConstructor.getErrorConstructor(message, type)).toBe(
-    SyntaxError,
-  )
+  expect(GetErrorConstructor.getErrorConstructor(message, type)).toBe(SyntaxError)
 })
 
 test('type - ReferenceError', () => {
   const message = 'cannot find name'
   const type = 'ReferenceError'
-  expect(GetErrorConstructor.getErrorConstructor(message, type)).toBe(
-    ReferenceError,
-  )
+  expect(GetErrorConstructor.getErrorConstructor(message, type)).toBe(ReferenceError)
 })
 
 test('prefix - ReferenceError', () => {
@@ -47,17 +43,13 @@ test('prefix - ReferenceError', () => {
 test('prefix - SyntaxError', () => {
   const message = 'SyntaxError: x is not a function'
   const type = ''
-  expect(GetErrorConstructor.getErrorConstructor(message, type)).toBe(
-    SyntaxError,
-  )
+  expect(GetErrorConstructor.getErrorConstructor(message, type)).toBe(SyntaxError)
 })
 
 test('prefix - ReferenceError', () => {
   const message = 'ReferenceError: x is not a function'
   const type = ''
-  expect(GetErrorConstructor.getErrorConstructor(message, type)).toBe(
-    ReferenceError,
-  )
+  expect(GetErrorConstructor.getErrorConstructor(message, type)).toBe(ReferenceError)
 })
 
 test('prefix - other', () => {

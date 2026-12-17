@@ -4,15 +4,7 @@ import { JsonRpcError } from '../JsonRpcError/JsonRpcError.ts'
 import { normalizeParams } from './NormalizeParams.ts'
 
 export const handleJsonRpcMessage = async (...args: any[]): Promise<void> => {
-  const {
-    execute,
-    ipc,
-    logError,
-    message,
-    preparePrettyError,
-    requiresSocket,
-    resolve,
-  } = normalizeParams(args)
+  const { execute, ipc, logError, message, preparePrettyError, requiresSocket, resolve } = normalizeParams(args)
 
   if (message === 'ready') {
     return
@@ -23,23 +15,11 @@ export const handleJsonRpcMessage = async (...args: any[]): Promise<void> => {
 
   if ('id' in message) {
     if ('method' in message) {
-      const response = await GetResponse.getResponse(
-        message,
-        ipc,
-        execute,
-        preparePrettyError,
-        logError,
-        requiresSocket,
-      )
+      const response = await GetResponse.getResponse(message, ipc, execute, preparePrettyError, logError, requiresSocket)
       try {
         ipc.send(response)
       } catch (error) {
-        const errorResponse = GetErrorResponse.getErrorResponse(
-          message.id,
-          error,
-          preparePrettyError,
-          logError,
-        )
+        const errorResponse = GetErrorResponse.getErrorResponse(message.id, error, preparePrettyError, logError)
         ipc.send(errorResponse)
       }
       return
@@ -48,14 +28,7 @@ export const handleJsonRpcMessage = async (...args: any[]): Promise<void> => {
     return
   }
   if ('method' in message) {
-    await GetResponse.getResponse(
-      message,
-      ipc,
-      execute,
-      preparePrettyError,
-      logError,
-      requiresSocket,
-    )
+    await GetResponse.getResponse(message, ipc, execute, preparePrettyError, logError, requiresSocket)
     return
   }
   throw new JsonRpcError('unexpected message')

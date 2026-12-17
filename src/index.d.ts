@@ -1,16 +1,8 @@
 export const send: (ipc: any, method: string, ...params: any[]) => void
 
-export const invoke: (
-  ipc: any,
-  method: string,
-  ...params: any[]
-) => Promise<any>
+export const invoke: (ipc: any, method: string, ...params: any[]) => Promise<any>
 
-export const invokeAndTransfer: (
-  ipc: any,
-  method: string,
-  ...params: any[]
-) => Promise<any>
+export const invokeAndTransfer: (ipc: any, method: string, ...params: any[]) => Promise<any>
 
 export const resolve: (id: number, message: any) => void
 
@@ -46,13 +38,7 @@ interface HandleJsonRpcMessage {
 
 export const handleJsonRpcMessage: HandleJsonRpcMessage
 
-export const getErrorResponse: (
-  message: any,
-  error: any,
-  ipc: any,
-  preparePrettyError: any,
-  logError: any,
-) => any
+export const getErrorResponse: (message: any, error: any, ipc: any, preparePrettyError: any, logError: any) => any
 
 export const getSuccessResponse: (message: any, result: any) => any
 

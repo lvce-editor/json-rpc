@@ -31,10 +31,7 @@ const restoreExistingError = (error: Error, currentStack: string): Error => {
   return error
 }
 
-const restoreMethodNotFoundError = (
-  error: any,
-  currentStack: string,
-): Error => {
+const restoreMethodNotFoundError = (error: any, currentStack: string): Error => {
   const restoredError = new JsonRpcError(error.message)
   Object.assign(restoredError, { code: error.code })
   const parentStack = GetParentStack.getParentStack(error)
@@ -42,16 +39,9 @@ const restoreMethodNotFoundError = (
   return restoredError
 }
 
-const restoreStackFromData = (
-  restoredError: any,
-  error: any,
-  currentStack: string,
-): void => {
+const restoreStackFromData = (restoredError: any, error: any, currentStack: string): void => {
   if (error.data.stack && error.data.type && error.message) {
-    setStack(
-      restoredError,
-      `${error.data.type}: ${error.message}${Character.NewLine}${error.data.stack}${Character.NewLine}${currentStack}`,
-    )
+    setStack(restoredError, `${error.data.type}: ${error.message}${Character.NewLine}${error.data.stack}${Character.NewLine}${currentStack}`)
     return
   }
   if (error.data.stack) {
@@ -65,10 +55,7 @@ const applyDataProperties = (restoredError: any, error: any): void => {
     // @ts-ignore
     restoredError.codeFrame = error.data.codeFrame
   }
-  if (
-    typeof error.data.code === 'string' ||
-    typeof error.data.code === 'number'
-  ) {
+  if (typeof error.data.code === 'string' || typeof error.data.code === 'number') {
     // @ts-ignore
     Object.defineProperty(restoredError, 'code', {
       configurable: true,
@@ -100,11 +87,7 @@ const applyDirectProperties = (restoredError: any, error: any): void => {
 }
 
 const restoreMessageError = (error: any, _currentStack: string): Error => {
-  const restoredError = ConstructError.constructError(
-    error.message,
-    error.type || error.data?.type,
-    error.name || error.data?.name,
-  )
+  const restoredError = ConstructError.constructError(error.message, error.type || error.data?.type, error.name || error.data?.name)
   if (typeof error.code === 'string' || typeof error.code === 'number') {
     Object.defineProperty(restoredError, 'code', {
       configurable: true,

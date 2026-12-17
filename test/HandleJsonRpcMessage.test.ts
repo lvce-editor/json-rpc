@@ -12,15 +12,7 @@ test('resolve', async () => {
   const preparePrettyError = jest.fn()
   const logError = jest.fn()
   const requiresSocket = jest.fn()
-  await HandleJsonRpcMessage.handleJsonRpcMessage(
-    ipc,
-    message,
-    execute,
-    resolve,
-    preparePrettyError,
-    logError,
-    requiresSocket,
-  )
+  await HandleJsonRpcMessage.handleJsonRpcMessage(ipc, message, execute, resolve, preparePrettyError, logError, requiresSocket)
   expect(resolve).toHaveBeenCalledTimes(1)
   expect(resolve).toHaveBeenCalledWith(1, message)
 })
@@ -84,15 +76,7 @@ test('unexpected message', async () => {
   const logError = jest.fn()
   const requiresSocket = jest.fn()
   await expect(
-    HandleJsonRpcMessage.handleJsonRpcMessage(
-      ipc,
-      message,
-      execute,
-      resolve,
-      preparePrettyError,
-      logError,
-      requiresSocket,
-    ),
+    HandleJsonRpcMessage.handleJsonRpcMessage(ipc, message, execute, resolve, preparePrettyError, logError, requiresSocket),
   ).rejects.toThrow(new Error('unexpected message'))
 })
 
@@ -158,15 +142,7 @@ test('error when sending message', async () => {
   })
   const logError = jest.fn()
   const requiresSocket = jest.fn()
-  await HandleJsonRpcMessage.handleJsonRpcMessage(
-    ipc,
-    message,
-    execute,
-    resolve,
-    preparePrettyError,
-    logError,
-    requiresSocket,
-  )
+  await HandleJsonRpcMessage.handleJsonRpcMessage(ipc, message, execute, resolve, preparePrettyError, logError, requiresSocket)
   expect(ipc.send).toHaveBeenCalledTimes(2)
   // @ts-ignore
   expect(ipc.send).toHaveBeenNthCalledWith(1, {
@@ -254,14 +230,6 @@ test('function call without response', async () => {
   })
   const logError = jest.fn()
   const requiresSocket = jest.fn()
-  await HandleJsonRpcMessage.handleJsonRpcMessage(
-    ipc,
-    message,
-    execute,
-    resolve,
-    preparePrettyError,
-    logError,
-    requiresSocket,
-  )
+  await HandleJsonRpcMessage.handleJsonRpcMessage(ipc, message, execute, resolve, preparePrettyError, logError, requiresSocket)
   expect(ipc.send).not.toHaveBeenCalled()
 })

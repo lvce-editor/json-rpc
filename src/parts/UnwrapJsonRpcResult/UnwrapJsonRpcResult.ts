@@ -3,9 +3,7 @@ import * as RestoreJsonRpcError from '../RestoreJsonRpcError/RestoreJsonRpcError
 
 export const unwrapJsonRpcResult = <T = unknown>(responseMessage: any): T => {
   if ('error' in responseMessage) {
-    const restoredError = RestoreJsonRpcError.restoreJsonRpcError(
-      responseMessage.error,
-    )
+    const restoredError = RestoreJsonRpcError.restoreJsonRpcError(responseMessage.error)
     throw restoredError
   }
   if ('result' in responseMessage) {
