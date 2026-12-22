@@ -23,7 +23,7 @@ test('getErrorResponse', () => {
       preparePrettyError,
       logError,
     ),
-  ).toEqual({
+  ).toStrictEqual({
     error: {
       code: -32_601,
       data: expect.stringMatching(/Error: Command not found/),

@@ -349,7 +349,7 @@ test('invoke', async () => {
       }
     }),
   }
-  expect(await JsonRpc.invoke(ipc, 'Test.execute', 'test message')).toEqual('success')
+  expect(await JsonRpc.invoke(ipc, 'Test.execute', 'test message')).toStrictEqual('success')
   expect(ipc.send).toHaveBeenCalledTimes(1)
   expect(ipc.send).toHaveBeenCalledWith({
     id: expect.any(Number),
@@ -373,7 +373,7 @@ test('invoke - result is of type number', async () => {
       }
     }),
   }
-  expect(await JsonRpc.invoke(ipc, 'Test.execute', 'test message')).toEqual(0)
+  expect(await JsonRpc.invoke(ipc, 'Test.execute', 'test message')).toStrictEqual(0)
   expect(ipc.send).toHaveBeenCalledTimes(1)
   expect(ipc.send).toHaveBeenCalledWith({
     id: expect.any(Number),
@@ -400,7 +400,7 @@ test('invokeAndTransfer - automatic transferrable detection', async () => {
   }
   class Socket {}
   const socket = new Socket()
-  expect(await JsonRpc.invokeAndTransfer(ipc, 'Test.execute', socket)).toEqual(0)
+  expect(await JsonRpc.invokeAndTransfer(ipc, 'Test.execute', socket)).toStrictEqual(0)
   expect(ipc.sendAndTransfer).toHaveBeenCalledTimes(1)
   expect(ipc.sendAndTransfer).toHaveBeenCalledWith({
     id: expect.any(Number),

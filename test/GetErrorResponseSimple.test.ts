@@ -11,7 +11,7 @@ const createError = (message: string): Error => {
 test('getErrorResponseSimple - basic error', () => {
   const error = createError('Something went wrong')
   const result = getErrorResponseSimple(1, error)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: {
       code: -32_001,
       data: { code: 'E_CUSTOM', stack: error.stack, type: 'Error' },
@@ -26,7 +26,7 @@ test('getErrorResponseSimple - error with no message', () => {
   const error = { code: 'E_CUSTOM' }
   // @ts-ignore
   const result = getErrorResponseSimple(2, error)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     error: {
       code: -32_001,
       data: error,
