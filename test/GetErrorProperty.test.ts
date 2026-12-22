@@ -7,7 +7,7 @@ test('DOMException - SecurityError', () => {
     "Failed to read a named property 'addEventListener' from 'Window': Blocked a frame with origin \"http://localhost:3000\" from accessing a cross-origin frame.",
     'SecurityError',
   )
-  expect(GetErrorProperty.getErrorProperty(error, prettyError)).toEqual({
+  expect(GetErrorProperty.getErrorProperty(error, prettyError)).toStrictEqual({
     code: -32_001,
     data: {
       code: 18,
@@ -26,10 +26,12 @@ test('error without type property', () => {
   const prettyError = Object.create(null)
   prettyError.message =
     "Failed to read a named property 'addEventListener' from 'Window': Blocked a frame with origin \"http://localhost:3000\" from accessing a cross-origin frame."
-  expect(GetErrorProperty.getErrorProperty(error, prettyError)).toEqual({
+  expect(GetErrorProperty.getErrorProperty(error, prettyError)).toStrictEqual({
     code: -32_001,
     data: {
+      code: undefined,
       codeFrame: undefined,
+      name: undefined,
       stack: '',
       type: undefined,
     },
@@ -45,7 +47,7 @@ test('error with stack', () => {
     stack: `TypeError: x is not a function\n    at context.<computed> (http://localhost:3000/8ebf915/packages/extension-host-worker/dist/extensionHostWorkerMain.js:554:15)\n    at async getResponse (http://localhost:3000/8ebf915/packages/extension-host-worker/dist/extensionHostWorkerMain.js:1903:109)\n    at async handleJsonRpcMessage (http://localhost:3000/8ebf915/packages/extension-host-worker/dist/extensionHostWorkerMain.js:1957:24)\n    at restoreJsonRpcError (http://localhost:3000/8ebf915/packages/completion-worker/dist/completionWorkerMain.js:636:45)`,
     type: 'TypeError',
   } as TypeError
-  expect(GetErrorProperty.getErrorProperty(error, error)).toEqual({
+  expect(GetErrorProperty.getErrorProperty(error, error)).toStrictEqual({
     code: -32_001,
     data: {
       code: undefined,
